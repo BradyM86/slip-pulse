@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Slip Pulse</title>
+<meta name="theme-color" content="#09111c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Slip Pulse">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://site.api.espn.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="icon" href="./icon.png">
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<header>
+<div class="row">
+<h1><svg width="30" height="29" viewBox="0 0 32 28" aria-hidden="true"><path d="M1 15H8L12 4L18 25L22 11L25 15H31" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>Slip Pulse</h1>
+<button class="square" id="refresh" aria-label="Refresh ESPN"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-1.4 6.6M20 4v6h-6"/></svg></button>
+<button class="square" id="more" aria-label="Menu"><svg width="22" height="20" viewBox="0 0 22 20" fill="currentColor"><circle cx="4" cy="10" r="2"/><circle cx="11" cy="10" r="2"/><circle cx="18" cy="10" r="2"/></svg></button>
+</div>
+<div class="row tools" id="filters">
+<nav aria-label="Slip filter"><button id="all">All</button><button id="slips">Slips</button></nav>
+<select aria-label="Game" id="game"></select>
+</div>
+<div class="row tools" id="archive" hidden><button id="back">‹ &nbsp; All slips</button><h2>Completed</h2></div>
+<div id="meta"><span id="count"></span><span id="feed"></span></div>
+</header>
+<div id="setup" hidden></div><div id="warning" role="alert"></div><div id="notice" role="status"></div><main></main>
+<dialog id="menu">
+<div class="row"><h2 class="grow">Slip Pulse</h2><button id="close" class="square" aria-label="Close">✕</button></div>
+<button id="import" class="primary">Import JSON from Files</button>
+<p>Choose OneDrive in Files. A new import replaces the list on this phone.</p>
+<button id="completed">Completed</button>
+<button id="configure">iPhone alerts</button>
+<p>ESPN updates scores while open. Keep the desktop tracker running for alerts, including when your phone is locked. Stats can change after review.</p>
+<p>Slips are saved in this app on your device. Only game IDs go to ESPN. Your data and pairing file are never uploaded to this website.</p>
+<button id="clear">Remove slips from this device</button>
+</dialog>
+<dialog id="pairing">
+<div class="row"><h2 class="grow" id="pairTitle">iPhone alerts</h2><button class="square" id="exit" aria-label="Close alerts">✕</button></div>
+<p id="pairMessage" role="status"></p>
+<button class="primary" id="enable">Enable iPhone alerts</button>
+<button id="savePair" class="primary" hidden>Save pairing file</button>
+<button id="download" hidden>Download instead</button>
+<button id="renew" hidden>Replace old subscription</button>
+<p id="pairError" role="alert"></p>
+<p>Pairing uses Apple Web Push. Anyone viewing your lock screen may see the player, line or slip name. Keep the pairing file private.</p>
+</dialog>
+<input type="file" id="picker" accept=".json,application/json,text/plain" hidden>
+<section id="install" hidden>
+<div class="brand"><img src="./icon.png" alt="" width="68" height="68"><h2>Slip Pulse</h2></div>
+<h3>Get alerts on your iPhone</h3>
+<p>Follow your slips, even with the screen locked.</p>
+<ol>
+<li>In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. If shown, keep <b>Open as Web App</b> on.</li>
+<li>Tap <b>Add</b> and launch Slip Pulse from its new icon.</li>
+<li>Import a fresh desktop export from Files and tap <b>Enable iPhone alerts</b>.</li>
+</ol>
+<button id="preview">Preview in browser</button>
+<p class="foot">iOS 16.4 or later · No account required</p>
+</section>
+
+<script src="./core.js"></script>
+<script src="./app.js"></script>
+</body></html>

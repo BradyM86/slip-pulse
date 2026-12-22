@@ -1,0 +1,12 @@
+{
+  "id": "./",
+  "name": "Slip Pulse",
+  "short_name": "Slip Pulse",
+  "description": "Track your slips and get alerts for props, game lines and completed tickets.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09111c",
+  "theme_color": "#09111c",
+  "icons": [{"src":"./icon.png","sizes":"1254x1254","type":"image/png","purpose":"any"}]
+}
