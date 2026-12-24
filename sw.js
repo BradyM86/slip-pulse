@@ -1,4 +1,4 @@
-const CACHE='slip-pulse-bbad7b823bf805'
+const CACHE='slip-pulse-4076d5619ec648'
 const HOME=self.registration.scope
 const ASSETS=['./','./index.html','./app.js','./app.css','./core.js','./manifest.webmanifest','./icon.png']
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -19,6 +19,14 @@ self.addEventListener('fetch',event=>{
     return cached||fetch(event.request)
   })())
 })
+// iOS already identifies the app. Older desktop senders put the event in the body.
+function notificationText(message){
+  const event=/^(Prop hit|Game line hit|Slip hit) — (.+)$/s.exec(message)
+  if(event)return {title:event[1],body:event[2]}
+  if(message==='Slip Pulse test')return {title:'Test notification',body:'Alerts are on.'}
+  if(message==='iPhone paired. Slip Pulse alerts are on.')return {title:'iPhone paired',body:'Alerts are on.'}
+  return {title:'Slip update',body:message}
+}
 self.addEventListener('push',event=>{
   let body='Check your slips.'
   try{
@@ -28,7 +36,8 @@ self.addEventListener('push',event=>{
   // Every event must display a visible notification, including in the foreground.
   // No shared tag: a slip win must not replace the earlier prop notification.
   event.waitUntil((async()=>{
-    await self.registration.showNotification('Slip Pulse',{body,icon:new URL('icon.png',HOME).href})
+    const alert=notificationText(body)
+    await self.registration.showNotification(alert.title,{body:alert.body,icon:new URL('icon.png',HOME).href})
     for(const client of await self.clients.matchAll({type:'window',includeUncontrolled:true})){
       if(client.url.startsWith(HOME))client.postMessage({type:'hit',body})
     }
