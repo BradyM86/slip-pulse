@@ -1,4 +1,4 @@
-const CACHE='slip-pulse-4076d5619ec648'
+const CACHE='slip-pulse-a755438709a734'
 const HOME=self.registration.scope
 const ASSETS=['./','./index.html','./app.js','./app.css','./core.js','./manifest.webmanifest','./icon.png']
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -22,7 +22,7 @@ self.addEventListener('fetch',event=>{
 // iOS already identifies the app. Older desktop senders put the event in the body.
 function notificationText(message){
   const event=/^(Prop hit|Game line hit|Slip hit) — (.+)$/s.exec(message)
-  if(event)return {title:event[1],body:event[2]}
+  if(event)return {title:event[2],body:''}
   if(message==='Slip Pulse test')return {title:'Test notification',body:'Alerts are on.'}
   if(message==='iPhone paired. Slip Pulse alerts are on.')return {title:'iPhone paired',body:'Alerts are on.'}
   return {title:'Slip update',body:message}
